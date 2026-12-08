@@ -1,0 +1,33 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
+import '../models/project.dart';
+import '../models/task.dart';
+import '../models/time_entry.dart';
+import 'local_storage_adapter.dart';
+import 'sqflite_storage_adapter.dart';
+
+/// Abstract storage contract supporting both SQFLite and LocalStorage backends.
+abstract class StorageService {
+  /// Creates the storage backend configured in `.env` under `STORAGE`.
+  factory StorageService.fromEnv() {
+    final storageType = dotenv.env['STORAGE']?.trim().toLowerCase();
+    if (storageType == 'localstorage') {
+      return LocalStorageAdapter();
+    }
+    return SqfliteStorageAdapter();
+  }
+
+  Future<void> init();
+
+  Future<List<Project>> getProjects();
+  Future<void> saveProject(Project project);
+  Future<void> deleteProject(String id);
+
+  Future<List<Task>> getTasks();
+  Future<void> saveTask(Task task);
+  Future<void> deleteTask(String id);
+
+  Future<List<TimeEntry>> getTimeEntries();
+  Future<void> saveTimeEntry(TimeEntry entry);
+  Future<void> deleteTimeEntry(String id);
+}
