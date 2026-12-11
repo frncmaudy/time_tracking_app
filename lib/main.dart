@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/time_entry_provider.dart';
@@ -8,9 +7,8 @@ import 'services/storage_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await dotenv.load(fileName: '.env');
 
-  final storageService = StorageService.fromEnv();
+  final storageService = StorageService.create();
   final provider = TimeEntryProvider(storageService);
   await provider.loadData();
 
